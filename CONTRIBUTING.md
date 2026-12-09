@@ -125,7 +125,7 @@ To change a colour:
 1. Change it in `src/palette.json` in the [main repository][main_repo] and run its build,
    which writes `palette.generated.json`.
    Open the pull request for the colour change there, so that every Pitaya Smoothie theme stays in sync.
-2. Rebuild the terminal themes with Python 3.11 or newer (the script has no other dependencies):
+2. Rebuild the terminal themes with Python 3 (the script only uses the standard library):
 
    ```bash
    python build_terminal_themes.py path/to/pitaya_smoothie/palette.generated.json
