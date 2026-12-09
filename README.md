@@ -23,7 +23,7 @@
 
 :sparkles: If you want to install the VS Code theme [visit the VS Code marketplace](https://marketplace.visualstudio.com/items?itemName=trallard.pitaya-smoothie&WT.mc_id=academic-0000-taallard) :sparkles:
 
-## Themes 🍧
+## 🍧 Themes
 
 There are four themes, with the same colours as the [VS Code themes](https://github.com/trallard/pitaya_smoothie).
 
@@ -36,7 +36,7 @@ There are four themes, with the same colours as the [VS Code themes](https://git
 
 Every colour, with its hex, RGB and OKLCH values, is listed in the [colour reference](https://github.com/trallard/pitaya_smoothie/blob/main/docs/COLOURS.md).
 
-## Installation <img alt="cog" src="https://github.com/trallard/pitaya_smoothie/blob/main/images/icons/settings.png?raw=true" width="50"/>
+## 📦 Installation
 
 Download the file for your terminal from the folder with its name, then follow the steps below.
 The examples use Pitaya smoothie: swap in the name of the theme you want.
@@ -87,7 +87,7 @@ The examples use Pitaya smoothie: swap in the name of the theme you want.
    import = ["~/.config/alacritty/themes/pitaya-smoothie.toml"]
    ```
 
-## Snapshots <img alt="code" src="https://github.com/trallard/pitaya_smoothie/blob/main/images/icons/code.png" width="50" />
+## 📸 Snapshots
 
 <div align="center">
 <img src="./assets/terminal.png" alt='terminal snapshot'/>
@@ -96,22 +96,20 @@ The examples use Pitaya smoothie: swap in the name of the theme you want.
 
 </div>
 
-## Contributing <img alt="hands" src="https://github.com/trallard/pitaya_smoothie/blob/main/images/icons/teamwork.png?raw=true" width="50" />
+## 💜 Contributing
 
 🚧 This project is always a work in progress, and everyone is welcome and encouraged to collaborate in it. 🚧
 
 Everyone should follow our [code of conduct](./CODE_OF_CONDUCT.md) and to check out our [contributing guidelines](CONTRIBUTING.md) for more information on how to get started.
 
-## Pitaya Smoothie in other places <img alt="medal" src="https://github.com/trallard/pitaya_smoothie/blob/main/images/icons/title.png?raw=true" width="50" />
+## 🌍 Pitaya Smoothie in other places
 
 - VS Code theme [https://github.com/trallard/pitaya_smoothie](https://github.com/trallard/pitaya_smoothie)
 
-## License <img alt="documents" src="https://github.com/trallard/pitaya_smoothie/blob/main/images/icons/archives.png?raw=true" width="50" />
+## 📄 License
 
 **Licensed** as BSD-3 ⓒ [Tania Allard](https://bitsandchips.me/).
 
-## Attributions <img alt="star" src="https://github.com/trallard/pitaya_smoothie/blob/main/images/icons/favorite.png?raw=true" width="50" />
-
-- Icons made by <a href="https://www.flaticon.com/authors/freepik" title="Freepik">Freepik</a> from <a href="https://www.flaticon.com/" title="Flaticon">www.flaticon.com</a> and adapted to match the theme's colours.
+## 🙏 Attributions
 
 - The logo font is Attractype Reborn from [Garisman Studio](https://befonts.com/designer/garisman-studio).
