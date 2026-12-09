@@ -1,0 +1,106 @@
+"""Build the Pitaya Smoothie terminal themes from the main theme's palette.
+
+Usage: python build_terminal_themes.py path/to/pitaya_smoothie/palette.generated.json [output-dir]
+
+palette.generated.json is written by build.mjs in
+https://github.com/trallard/pitaya_smoothie. This script writes iTerm2
+(.itermcolors), Windows Terminal (.json), Ghostty (no extension) and
+Alacritty (.toml) themes for every variant.
+"""
+import json
+import plistlib
+import sys
+from pathlib import Path
+
+ORDER = ["black", "red", "green", "yellow", "blue", "magenta", "cyan", "white"]
+
+
+def ansi16(a):
+    return [a[n] for n in ORDER] + [a["bright" + n.capitalize()] for n in ORDER]
+
+
+def rgb(h):
+    return [int(h[i:i + 2], 16) / 255 for i in (1, 3, 5)]
+
+
+def iterm(name, a, v):
+    def col(h):
+        r, g, b = rgb(h)
+        return {"Color Space": "sRGB", "Red Component": r, "Green Component": g,
+                "Blue Component": b, "Alpha Component": 1.0}
+    d = {f"Ansi {i} Color": col(h) for i, h in enumerate(ansi16(a))}
+    d.update({
+        "Background Color": col(a["background"]),
+        "Foreground Color": col(a["foreground"]),
+        "Bold Color": col(a["foreground"]),
+        "Cursor Color": col(a["cursor"]),
+        "Cursor Text Color": col(a["cursorText"]),
+        "Selection Color": col(a["selectionBackground"]),
+        "Selected Text Color": col(a["selectionForeground"]),
+        "Link Color": col(v["accents"]["mediumPurple"]),
+    })
+    return plistlib.dumps(d)
+
+
+def windows_terminal(name, a, v):
+    wt = {"name": name, "background": a["background"], "foreground": a["foreground"],
+          "cursorColor": a["cursor"], "selectionBackground": a["selectionBackground"]}
+    for n in ORDER:
+        key = "purple" if n == "magenta" else n
+        wt[key] = a[n]
+        wt["bright" + key.capitalize()] = a["bright" + n.capitalize()]
+    return json.dumps(wt, indent=2) + "\n"
+
+
+def ghostty(name, a, v):
+    lines = [f"# {name}"]
+    lines += [f"palette = {i}={h}" for i, h in enumerate(ansi16(a))]
+    lines += [
+        f"background = {a['background']}",
+        f"foreground = {a['foreground']}",
+        f"cursor-color = {a['cursor']}",
+        f"cursor-text = {a['cursorText']}",
+        f"selection-background = {a['selectionBackground']}",
+        f"selection-foreground = {a['selectionForeground']}",
+    ]
+    return "\n".join(lines) + "\n"
+
+
+def alacritty(name, a, v):
+    q = lambda h: f'"{h}"'
+    out = [f"# {name}", "[colors.primary]", f"background = {q(a['background'])}",
+           f"foreground = {q(a['foreground'])}", "", "[colors.cursor]",
+           f"text = {q(a['cursorText'])}", f"cursor = {q(a['cursor'])}", "",
+           "[colors.selection]", f"text = {q(a['selectionForeground'])}",
+           f"background = {q(a['selectionBackground'])}", "", "[colors.normal]"]
+    out += [f"{n} = {q(a[n])}" for n in ORDER]
+    out += ["", "[colors.bright]"]
+    out += [f"{n} = {q(a['bright' + n.capitalize()])}" for n in ORDER]
+    return "\n".join(out) + "\n"
+
+
+def main():
+    tokens = json.loads(Path(sys.argv[1]).read_text())
+    out = Path(sys.argv[2] if len(sys.argv) > 2 else ".")
+    for v in tokens["variants"].values():
+        # "Pitaya sorbet (Soft dark)" is shown in pickers; files are named
+        # after the short name: "Pitaya sorbet" (Ghostty) or "pitaya-sorbet".
+        name = v["label"]
+        short = name.split(" (")[0]
+        slug = short.lower().replace(" ", "-")
+        a = v["ansi"]
+        for folder, ext, fn, mode in (
+            ("iterm2", ".itermcolors", iterm, "wb"),
+            ("windows-terminal", ".json", windows_terminal, "w"),
+            ("ghostty", "", ghostty, "w"),
+            ("alacritty", ".toml", alacritty, "w"),
+        ):
+            d = out / folder
+            d.mkdir(parents=True, exist_ok=True)
+            fname = (short if folder == "ghostty" else slug) + ext
+            with open(d / fname, mode) as f:
+                f.write(fn(name, a, v))
+
+
+if __name__ == "__main__":
+    main()
