@@ -7,6 +7,7 @@ https://github.com/trallard/pitaya_smoothie. This script writes iTerm2
 (.itermcolors), Windows Terminal (.json), Ghostty (no extension),
 Alacritty (.toml) and Warp (.yaml) themes for every variant.
 """
+
 import json
 import plistlib
 import sys
@@ -20,31 +21,44 @@ def ansi16(a):
 
 
 def rgb(h):
-    return [int(h[i:i + 2], 16) / 255 for i in (1, 3, 5)]
+    return [int(h[i : i + 2], 16) / 255 for i in (1, 3, 5)]
 
 
 def iterm(name, a, v):
     def col(h):
         r, g, b = rgb(h)
-        return {"Color Space": "sRGB", "Red Component": r, "Green Component": g,
-                "Blue Component": b, "Alpha Component": 1.0}
+        return {
+            "Color Space": "sRGB",
+            "Red Component": r,
+            "Green Component": g,
+            "Blue Component": b,
+            "Alpha Component": 1.0,
+        }
+
     d = {f"Ansi {i} Color": col(h) for i, h in enumerate(ansi16(a))}
-    d.update({
-        "Background Color": col(a["background"]),
-        "Foreground Color": col(a["foreground"]),
-        "Bold Color": col(a["foreground"]),
-        "Cursor Color": col(a["cursor"]),
-        "Cursor Text Color": col(a["cursorText"]),
-        "Selection Color": col(a["selectionBackground"]),
-        "Selected Text Color": col(a["selectionForeground"]),
-        "Link Color": col(v["accents"]["mediumPurple"]),
-    })
+    d.update(
+        {
+            "Background Color": col(a["background"]),
+            "Foreground Color": col(a["foreground"]),
+            "Bold Color": col(a["foreground"]),
+            "Cursor Color": col(a["cursor"]),
+            "Cursor Text Color": col(a["cursorText"]),
+            "Selection Color": col(a["selectionBackground"]),
+            "Selected Text Color": col(a["selectionForeground"]),
+            "Link Color": col(v["accents"]["mediumPurple"]),
+        }
+    )
     return plistlib.dumps(d)
 
 
 def windows_terminal(name, a, v):
-    wt = {"name": name, "background": a["background"], "foreground": a["foreground"],
-          "cursorColor": a["cursor"], "selectionBackground": a["selectionBackground"]}
+    wt = {
+        "name": name,
+        "background": a["background"],
+        "foreground": a["foreground"],
+        "cursorColor": a["cursor"],
+        "selectionBackground": a["selectionBackground"],
+    }
     for n in ORDER:
         key = "purple" if n == "magenta" else n
         wt[key] = a[n]
@@ -68,11 +82,22 @@ def ghostty(name, a, v):
 
 def alacritty(name, a, v):
     q = lambda h: f'"{h}"'
-    out = [f"# {name}", "[colors.primary]", f"background = {q(a['background'])}",
-           f"foreground = {q(a['foreground'])}", "", "[colors.cursor]",
-           f"text = {q(a['cursorText'])}", f"cursor = {q(a['cursor'])}", "",
-           "[colors.selection]", f"text = {q(a['selectionForeground'])}",
-           f"background = {q(a['selectionBackground'])}", "", "[colors.normal]"]
+    out = [
+        f"# {name}",
+        "[colors.primary]",
+        f"background = {q(a['background'])}",
+        f"foreground = {q(a['foreground'])}",
+        "",
+        "[colors.cursor]",
+        f"text = {q(a['cursorText'])}",
+        f"cursor = {q(a['cursor'])}",
+        "",
+        "[colors.selection]",
+        f"text = {q(a['selectionForeground'])}",
+        f"background = {q(a['selectionBackground'])}",
+        "",
+        "[colors.normal]",
+    ]
     out += [f"{n} = {q(a[n])}" for n in ORDER]
     out += ["", "[colors.bright]"]
     out += [f"{n} = {q(a['bright' + n.capitalize()])}" for n in ORDER]
@@ -81,10 +106,15 @@ def alacritty(name, a, v):
 
 def warp(name, a, v):
     q = lambda h: f"'{h}'"
-    out = [f"name: {name}", f"accent: {q(a['cursor'])}", f"cursor: {q(a['cursor'])}",
-           f"background: {q(a['background'])}", f"foreground: {q(a['foreground'])}",
-           f"details: {'lighter' if v['uiTheme'] == 'vs' else 'darker'}",
-           "terminal_colors:"]
+    out = [
+        f"name: {name}",
+        f"accent: {q(a['cursor'])}",
+        f"cursor: {q(a['cursor'])}",
+        f"background: {q(a['background'])}",
+        f"foreground: {q(a['foreground'])}",
+        f"details: {'lighter' if v['uiTheme'] == 'vs' else 'darker'}",
+        "terminal_colors:",
+    ]
     for group, prefix in (("normal", ""), ("bright", "bright")):
         out.append(f"  {group}:")
         for n in ORDER:
