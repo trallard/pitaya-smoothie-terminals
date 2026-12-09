@@ -10,6 +10,7 @@
 - [Share your thoughts, bugs, requests and the such](#share-your-thoughts-bugs-requests-and-the-such)
   - [Issue labels](#issue-labels)
 - [Make a change](#make-a-change)
+  - [Change the colours](#change-the-colours)
 - [Thank you!](#thank-you)
 
 Welcome to this project and thanks for thinking about contributing to it 🙏🏼.
@@ -105,6 +106,39 @@ Once you've identified one of the issues above that you feel you can contribute 
 
 **Success!!** :tada: Well done! And thank you :smiley::tada::sparkles:
 
+### Change the colours
+
+Do not edit the theme files by hand.
+The colours come from the [main Pitaya Smoothie repository][main_repo],
+and `build_terminal_themes.py` turns them into a theme for each terminal:
+
+| Folder | Terminal | Format |
+|---|---|---|
+| `iterm2/` | iTerm2 | `.itermcolors` (XML property list) |
+| `ghostty/` | Ghostty | Ghostty config, no extension |
+| `warp/` | Warp | `.yaml` |
+| `windows-terminal/` | Windows Terminal | `.json` colour scheme |
+| `alacritty/` | Alacritty | `.toml` |
+
+To change a colour:
+
+1. Change it in `src/palette.json` in the [main repository][main_repo] and run its build,
+   which writes `palette.generated.json`.
+   Open the pull request for the colour change there, so that every Pitaya Smoothie theme stays in sync.
+2. Rebuild the terminal themes with Python 3.11 or newer (the script has no other dependencies):
+
+   ```bash
+   python build_terminal_themes.py path/to/pitaya_smoothie/palette.generated.json
+   ```
+
+3. Commit the theme files together with the script, if you changed it.
+
+To change where a colour goes in one terminal, for example the Warp accent,
+edit the function for that terminal in `build_terminal_themes.py` and rebuild.
+To add a terminal, add a function that returns the file's contents and
+add its folder, extension and function to the list in `main()`.
+Then add installation steps to the [README](./README.md).
+
 ## Thank you!
 
 You are awesome. :purple_heart::sparkles::star:
@@ -117,6 +151,7 @@ And if you've found typos in this (or any other) page, you could consider submit
 [link_branches]: https://help.github.com/articles/creating-and-deleting-branches-within-your-repository/
 [link_pullrequest]: https://help.github.com/articles/proposing-changes-to-a-project-with-pull-requests/
 [labels]: https://github.com/trallard/pitaya_smoothie/labels
-[repository]: https://github.com/trallard/pitaya_smoothie
+[repository]: https://github.com/trallard/pitaya-smoothie-iterm
+[main_repo]: https://github.com/trallard/pitaya_smoothie
 [issues]: https://github.com/trallard/pitaya_smoothie/issues
 [link_repo]: https://github.com/trallard/pitaya_smoothie
