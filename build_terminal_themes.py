@@ -4,8 +4,8 @@ Usage: python build_terminal_themes.py path/to/pitaya_smoothie/palette.generated
 
 palette.generated.json is written by build.mjs in
 https://github.com/trallard/pitaya_smoothie. This script writes iTerm2
-(.itermcolors), Windows Terminal (.json), Ghostty (no extension) and
-Alacritty (.toml) themes for every variant.
+(.itermcolors), Windows Terminal (.json), Ghostty (no extension),
+Alacritty (.toml) and Warp (.yaml) themes for every variant.
 """
 import json
 import plistlib
@@ -79,6 +79,20 @@ def alacritty(name, a, v):
     return "\n".join(out) + "\n"
 
 
+def warp(name, a, v):
+    q = lambda h: f"'{h}'"
+    out = [f"name: {name}", f"accent: {q(a['cursor'])}", f"cursor: {q(a['cursor'])}",
+           f"background: {q(a['background'])}", f"foreground: {q(a['foreground'])}",
+           f"details: {'lighter' if v['uiTheme'] == 'vs' else 'darker'}",
+           "terminal_colors:"]
+    for group, prefix in (("normal", ""), ("bright", "bright")):
+        out.append(f"  {group}:")
+        for n in ORDER:
+            key = prefix + n.capitalize() if prefix else n
+            out.append(f"    {n}: {q(a[key])}")
+    return "\n".join(out) + "\n"
+
+
 def main():
     tokens = json.loads(Path(sys.argv[1]).read_text())
     out = Path(sys.argv[2] if len(sys.argv) > 2 else ".")
@@ -94,6 +108,7 @@ def main():
             ("windows-terminal", ".json", windows_terminal, "w"),
             ("ghostty", "", ghostty, "w"),
             ("alacritty", ".toml", alacritty, "w"),
+            ("warp", ".yaml", warp, "w"),
         ):
             d = out / folder
             d.mkdir(parents=True, exist_ok=True)

@@ -1,0 +1,25 @@
+name: Pitaya neon (High contrast)
+accent: '#F770BB'
+cursor: '#F770BB'
+background: '#050214'
+foreground: '#FFFFFF'
+details: darker
+terminal_colors:
+  normal:
+    black: '#2A1F5C'
+    red: '#FE6D86'
+    green: '#60DC7A'
+    yellow: '#FB9607'
+    blue: '#83A3FE'
+    magenta: '#B585FE'
+    cyan: '#21C4C7'
+    white: '#E9E8FB'
+  bright:
+    black: '#9594BA'
+    red: '#FE98A5'
+    green: '#79F490'
+    yellow: '#FEB772'
+    blue: '#A2BCFE'
+    magenta: '#C6A5FF'
+    cyan: '#47DBDE'
+    white: '#FFFFFF'

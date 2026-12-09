@@ -1,0 +1,25 @@
+name: Pitaya milkshake (Light)
+accent: '#962B6A'
+cursor: '#962B6A'
+background: '#F0EFFC'
+foreground: '#181036'
+details: lighter
+terminal_colors:
+  normal:
+    black: '#BEB9F0'
+    red: '#B51346'
+    green: '#016325'
+    yellow: '#854D01'
+    blue: '#41569D'
+    magenta: '#6A3AA7'
+    cyan: '#006364'
+    white: '#352769'
+  bright:
+    black: '#6E5EBD'
+    red: '#9B0239'
+    green: '#02501D'
+    yellow: '#6E3F02'
+    blue: '#32458A'
+    magenta: '#592794'
+    cyan: '#015152'
+    white: '#4D3C90'
