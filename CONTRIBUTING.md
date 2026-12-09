@@ -1,5 +1,5 @@
 <div align="center">
-  <img alt="Logo" src="./images/logos/wording_full.svg" width="250" />
+  <img alt="Logo" src="https://github.com/trallard/pitaya_smoothie/blob/main/images/logos/wording_full.svg?raw=true" width="250" />
 </div>
 <br>
 <br>
@@ -150,8 +150,8 @@ And if you've found typos in this (or any other) page, you could consider submit
 [link_fork]: https://help.github.com/articles/fork-a-repo/
 [link_branches]: https://help.github.com/articles/creating-and-deleting-branches-within-your-repository/
 [link_pullrequest]: https://help.github.com/articles/proposing-changes-to-a-project-with-pull-requests/
-[labels]: https://github.com/trallard/pitaya_smoothie/labels
+[labels]: https://github.com/trallard/pitaya-smoothie-iterm/labels
 [repository]: https://github.com/trallard/pitaya-smoothie-iterm
 [main_repo]: https://github.com/trallard/pitaya_smoothie
-[issues]: https://github.com/trallard/pitaya_smoothie/issues
-[link_repo]: https://github.com/trallard/pitaya_smoothie
+[issues]: https://github.com/trallard/pitaya-smoothie-iterm/issues
+[link_repo]: https://github.com/trallard/pitaya-smoothie-iterm
