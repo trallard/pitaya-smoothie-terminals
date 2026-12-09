@@ -110,7 +110,7 @@ def warp(name, a, v):
     q = lambda h: f"'{h}'"
     out = [
         f"name: {name}",
-        f"accent: {q(a['cursor'])}",
+        f"accent: {q(v['semantic']['success'])}",
         f"cursor: {q(a['cursor'])}",
         f"background: {q(a['background'])}",
         f"foreground: {q(a['foreground'])}",
