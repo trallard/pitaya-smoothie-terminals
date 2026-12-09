@@ -110,7 +110,7 @@ Once you've identified one of the issues above that you feel you can contribute 
 
 Do not edit the theme files by hand.
 The colours come from the [main Pitaya Smoothie repository][main_repo],
-and `build_terminal_themes.py` turns them into a theme for each terminal:
+and `scripts/build_terminal_themes.py` turns them into a theme for each terminal:
 
 | Folder | Terminal | Format |
 |---|---|---|
@@ -128,13 +128,13 @@ To change a colour:
 2. Rebuild the terminal themes with Python 3 (the script only uses the standard library):
 
    ```bash
-   python build_terminal_themes.py path/to/pitaya_smoothie/palette.generated.json
+   python scripts/build_terminal_themes.py path/to/pitaya_smoothie/palette.generated.json
    ```
 
 3. Commit the theme files together with the script, if you changed it.
 
 To change where a colour goes in one terminal, for example the Warp accent,
-edit the function for that terminal in `build_terminal_themes.py` and rebuild.
+edit the function for that terminal in `scripts/build_terminal_themes.py` and rebuild.
 To add a terminal, add a function that returns the file's contents and
 add its folder, extension and function to the list in `main()`.
 Then add installation steps to the [README](./README.md).
