@@ -127,11 +127,10 @@ def main():
     tokens = json.loads(Path(sys.argv[1]).read_text())
     out = Path(sys.argv[2] if len(sys.argv) > 2 else ".")
     for v in tokens["variants"].values():
-        # "Pitaya sorbet (Soft dark)" is shown in pickers; files are named
-        # after the short name: "Pitaya sorbet" (Ghostty) or "pitaya-sorbet".
+        # "Pitaya sorbet (Soft dark)" is shown in pickers; files use the slug
+        # of the short name: "pitaya-sorbet".
         name = v["label"]
-        short = name.split(" (")[0]
-        slug = short.lower().replace(" ", "-")
+        slug = name.split(" (")[0].lower().replace(" ", "-")
         a = v["ansi"]
         for folder, ext, fn, mode in (
             ("iterm2", ".itermcolors", iterm, "wb"),
@@ -142,7 +141,7 @@ def main():
         ):
             d = out / folder
             d.mkdir(parents=True, exist_ok=True)
-            fname = (short if folder == "ghostty" else slug) + ext
+            fname = slug + ext
             with open(d / fname, mode) as f:
                 f.write(fn(name, a, v))
 

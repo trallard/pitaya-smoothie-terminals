@@ -55,7 +55,7 @@ The examples use Pitaya smoothie: swap in the name of the theme you want.
 2. Add it to your Ghostty config:
 
    ```ini
-   theme = Pitaya smoothie
+   theme = pitaya-smoothie
    ```
 
 ### Warp
