@@ -108,10 +108,11 @@ def alacritty(name, a, v):
 
 def warp(name, a, v):
     q = lambda h: f"'{h}'"
-    # Active elements are Topaz, except in high contrast, which uses Hot Pink
-    # like the VS Code theme.
+    # Active elements are Topaz, except in high contrast, which uses the
+    # variant's accent (Hot Pink, or Spring in Pitaya neon spring) like the
+    # VS Code theme.
     hc = v["uiTheme"] == "hc-black"
-    accent = v["accents"]["hotPink"] if hc else v["semantic"]["success"]
+    accent = v["editor"]["accent"] if hc else v["semantic"]["success"]
     out = [
         f"name: {name}",
         f"accent: {q(accent)}",
