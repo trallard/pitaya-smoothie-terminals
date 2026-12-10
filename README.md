@@ -25,7 +25,7 @@ A family of themes with hand-picked & bold colours for iTerm2, Ghostty, Warp, Wi
 
 ## 🍧 Themes
 
-There are four themes, with the same colours as the [VS Code themes](https://github.com/trallard/pitaya_smoothie).
+There are five themes, with the same colours as the [VS Code themes](https://github.com/trallard/pitaya_smoothie).
 
 | Theme                           | Best for                                    | File name          |
 | ------------------------------- | ------------------------------------------- | ------------------ |
@@ -33,6 +33,7 @@ There are four themes, with the same colours as the [VS Code themes](https://git
 | **Pitaya sorbet** (Soft dark)   | A lighter background and softer colours     | `pitaya-sorbet`    |
 | **Pitaya milkshake** (Light)    | Bright rooms, or if you prefer light themes | `pitaya-milkshake` |
 | **Pitaya neon** (High contrast) | Maximum contrast                            | `pitaya-neon`      |
+| **Pitaya neon spring** (High contrast) | Maximum contrast, with a green cursor instead of pink | `pitaya-neon-spring` |
 
 Every colour, with its hex, RGB and OKLCH values, is listed in the [colour reference](https://github.com/trallard/pitaya_smoothie/blob/main/docs/COLOURS.md).
 
