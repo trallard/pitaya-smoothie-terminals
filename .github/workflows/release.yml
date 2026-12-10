@@ -1,0 +1,48 @@
+name: Release
+
+on:
+  push:
+    tags: ["v*.*.*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    name: Publish the release
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+
+      - name: Rebuild the themes
+        run: python3 scripts/build_terminal_themes.py
+
+      - name: Fail if the committed themes are out of date
+        run: git diff --exit-code
+
+      - name: Get the release notes from the changelog
+        env:
+          VERSION: ${{ github.ref_name }}
+        run: |
+          awk -v v="${VERSION#v}" '
+            /^## \[/ { if (found) exit; if (index($0, "## [" v "]") == 1) { found = 1; next } }
+            found
+          ' CHANGELOG.md > notes.md
+          if [ ! -s notes.md ]; then
+            echo "::error::CHANGELOG.md has no section for ${VERSION#v}. Add one before tagging."
+            exit 1
+          fi
+          cat notes.md
+
+      - name: Package the release assets
+        run: python3 scripts/package_release.py "${{ github.ref_name }}"
+
+      - name: Create the GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ github.ref_name }}
+        run: |
+          gh release create "$VERSION" dist/* \
+            --title "Pitaya Smoothie terminal themes $VERSION" \
+            --notes-file notes.md \
+            --verify-tag
