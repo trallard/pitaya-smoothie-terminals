@@ -103,6 +103,18 @@ The examples use Pitaya smoothie: swap in the name of the theme you want.
 
 </div>
 
+## 🛠️ Building the themes
+
+The themes are generated from the colours of the [VS Code themes](https://github.com/trallard/pitaya_smoothie),
+so do not edit them by hand.
+To update them, build `palette.generated.json` in the main repository and run this, with Python 3 and nothing else to install:
+
+```sh
+python scripts/build_terminal_themes.py path/to/pitaya_smoothie/palette.generated.json
+```
+
+This writes the themes for every terminal into their folders.
+
 ## 💜 Contributing
 
 🚧 This project is always a work in progress, and everyone is welcome and
