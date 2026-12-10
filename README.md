@@ -10,7 +10,7 @@
 
 ![License](https://img.shields.io/badge/License-BSD%203--Clause-gray.svg?colorA=2D2A56&colorB=7A76C2&style=flat.svg)
 [![Project Status: Active – The project has reached a stable, usable state and is being actively developed.](https://www.repostatus.org/badges/latest/active.svg)](https://www.repostatus.org/#active)
-[![GitHub release](https://img.shields.io/github/release/trallard/pitaya-smoothie-iterm.svg?colorA=2D2A56&colorB=7A76C2&style=flat.svg)](https://github.com/trallard/pitaya-smoothie-iterm/releases/)
+[![GitHub release](https://img.shields.io/github/release/trallard/pitaya-smoothie-terminals.svg?colorA=2D2A56&colorB=7A76C2&style=flat.svg)](https://github.com/trallard/pitaya-smoothie-terminals/releases/)
 
 <table width='100%' align="center">
  <tr>
@@ -43,7 +43,7 @@ The examples use Pitaya smoothie: swap in the name of the theme you want.
 
 ### iTerm2
 
-1. Download a theme from [`iterm2/`](./iterm2), for example [`pitaya-smoothie.itermcolors`](https://raw.githubusercontent.com/trallard/pitaya-smoothie-iterm/main/iterm2/pitaya-smoothie.itermcolors).
+1. Download a theme from [`iterm2/`](./iterm2), for example [`pitaya-smoothie.itermcolors`](https://raw.githubusercontent.com/trallard/pitaya-smoothie-terminals/main/iterm2/pitaya-smoothie.itermcolors).
 2. Press <kbd>Cmd</kbd> + <kbd>,</kbd> to open the settings.
 3. Go to **Profiles** → [your profile] → **Colors**.
 4. Choose **Import…** from the **Color Presets…** drop-down and pick the file.
