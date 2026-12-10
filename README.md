@@ -38,12 +38,23 @@ Every colour, with its hex, RGB and OKLCH values, is listed in the [colour refer
 
 ## 📦 Installation
 
-Download the file for your terminal from the folder with its name, then follow the steps below.
+Install the themes from the [latest release](https://github.com/trallard/pitaya-smoothie-terminals/releases/latest), not from `main`,
+which can change between releases.
+Each release has a zip for every terminal, a zip with all of them, and every theme file on its own.
 The examples use Pitaya smoothie: swap in the name of the theme you want.
+
+The newest version of any theme file is always at
+`https://github.com/trallard/pitaya-smoothie-terminals/releases/latest/download/<file name>`, for example:
+
+```sh
+curl -LO https://github.com/trallard/pitaya-smoothie-terminals/releases/latest/download/pitaya-smoothie.itermcolors
+```
+
+To pin a version, replace `latest/download` with `download/v2.0.0`.
 
 ### iTerm2
 
-1. Download a theme from [`iterm2/`](./iterm2), for example [`pitaya-smoothie.itermcolors`](https://raw.githubusercontent.com/trallard/pitaya-smoothie-terminals/main/iterm2/pitaya-smoothie.itermcolors).
+1. Download a theme from the latest release, for example [`pitaya-smoothie.itermcolors`](https://github.com/trallard/pitaya-smoothie-terminals/releases/latest/download/pitaya-smoothie.itermcolors).
 2. Press <kbd>Cmd</kbd> + <kbd>,</kbd> to open the settings.
 3. Go to **Profiles** → [your profile] → **Colors**.
 4. Choose **Import…** from the **Color Presets…** drop-down and pick the file.
@@ -51,8 +62,15 @@ The examples use Pitaya smoothie: swap in the name of the theme you want.
 
 ### Ghostty
 
-1. Download a theme from [`ghostty/`](./ghostty) to the `themes/` folder
-   of your Ghostty configuration directory, usually `~/.config/ghostty/themes/`.
+1. Download a theme from the latest release to the `themes/` folder
+   of your Ghostty configuration directory, usually `~/.config/ghostty/themes/`:
+
+   ```sh
+   mkdir -p ~/.config/ghostty/themes
+   curl -L -o ~/.config/ghostty/themes/pitaya-smoothie \
+     https://github.com/trallard/pitaya-smoothie-terminals/releases/latest/download/pitaya-smoothie
+   ```
+
 2. Add it to your Ghostty config:
 
    ```ini
@@ -61,7 +79,8 @@ The examples use Pitaya smoothie: swap in the name of the theme you want.
 
 ### Warp
 
-1. Copy a theme from [`warp/`](./warp) to your Warp themes folder:
+1. Download a `.yaml` theme from the latest release, or the
+   `pitaya-smoothie-warp` zip, to your Warp themes folder:
    - macOS: `~/.warp/themes/`
    - Linux: `${XDG_DATA_HOME:-$HOME/.local/share}/warp-terminal/themes/`
    - Windows: `%APPDATA%\warp\Warp\data\themes\`
@@ -72,7 +91,7 @@ The examples use Pitaya smoothie: swap in the name of the theme you want.
 ### Windows Terminal
 
 1. Open the settings with <kbd>Ctrl</kbd> + <kbd>,</kbd> and click **Open JSON file**.
-2. Paste the contents of a theme from [`windows-terminal/`](./windows-terminal)
+2. Paste the contents of a `.json` theme from the latest release
    into the `schemes` list.
 3. Set the colour scheme in your profile, either in the settings or in the JSON:
 
@@ -82,8 +101,8 @@ The examples use Pitaya smoothie: swap in the name of the theme you want.
 
 ### Alacritty
 
-1. Copy a theme from [`alacritty/`](./alacritty) next to your `alacritty.toml`
-   configuration file.
+1. Download a `.toml` theme from the latest release to a `themes/` folder
+   next to your `alacritty.toml` configuration file.
    See [Alacritty's README](https://github.com/alacritty/alacritty#configuration)
    to see where your config file can be stored,
    it is usually stored at `~/.config/alacritty/alacritty.toml`
