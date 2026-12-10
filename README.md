@@ -8,9 +8,9 @@
 </div>
 <br>
 
-![License](https://img.shields.io/badge/License-BSD%203--Clause-gray.svg?colorA=2D2A56&colorB=7A76C2&style=flat.svg)
+![License](https://img.shields.io/badge/License-BSD%203--Clause-gray.svg?colorA=261C50&colorB=7364C2&style=flat.svg)
 [![Project Status: Active – The project has reached a stable, usable state and is being actively developed.](https://www.repostatus.org/badges/latest/active.svg)](https://www.repostatus.org/#active)
-[![GitHub release](https://img.shields.io/github/release/trallard/pitaya-smoothie-terminals.svg?colorA=2D2A56&colorB=7A76C2&style=flat.svg)](https://github.com/trallard/pitaya-smoothie-terminals/releases/)
+[![GitHub release](https://img.shields.io/github/release/trallard/pitaya-smoothie-terminals.svg?colorA=261C50&colorB=7364C2&style=flat.svg)](https://github.com/trallard/pitaya-smoothie-terminals/releases/)
 
 <table width='100%' align="center">
  <tr>
