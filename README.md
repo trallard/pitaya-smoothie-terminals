@@ -126,13 +126,32 @@ To pin a version, replace `latest/download` with `download/v2.0.0`.
 
 The themes are generated from the colours of the [VS Code themes](https://github.com/trallard/pitaya_smoothie),
 so do not edit them by hand.
-To update them, build `palette.generated.json` in the main repository and run this, with Python 3 and nothing else to install:
+They are built from a pinned copy of the main repository's palette in
+[`palette/palette.generated.json`](./palette/palette.generated.json).
+To update them, build `palette.generated.json` in the main repository, copy it to `palette/`,
+and run this, with Python 3 and nothing else to install:
 
 ```sh
-python scripts/build_terminal_themes.py path/to/pitaya_smoothie/palette.generated.json
+python scripts/build_terminal_themes.py
 ```
 
 This writes the themes for every terminal into their folders.
+CI fails if the committed themes don't match the pinned palette.
+
+## 🚀 Releasing
+
+Releases follow [Semantic Versioning](https://semver.org/), as described in the [changelog](./CHANGELOG.md).
+
+1. Add the changes to a new version section in [`CHANGELOG.md`](./CHANGELOG.md), with today's date.
+2. Merge to `main`, then tag the release and push the tag:
+
+   ```sh
+   git tag -a v2.0.0 -m "v2.0.0"
+   git push origin v2.0.0
+   ```
+
+The [release workflow](./.github/workflows/release.yml) checks the themes, packages them
+with `scripts/package_release.py`, and publishes the GitHub release with the notes from the changelog.
 
 ## 💜 Contributing
 
