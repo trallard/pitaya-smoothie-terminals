@@ -51,11 +51,9 @@ The examples use Pitaya smoothie: swap in the name of the theme you want.
 
 ### Ghostty
 
-1. Download the file for your theme of choice from [`ghostty/`](./ghostty) to
-   the `themes/` subdirectory of your Ghostty configuration directory
-   (i.e. ~/.config/ghostty/themes/).
-2. Copy a theme from [`ghostty/`](./ghostty) to `~/.config/ghostty/themes/`.
-3. Add it to your Ghostty config:
+1. Download a theme from [`ghostty/`](./ghostty) to the `themes/` folder
+   of your Ghostty configuration directory, usually `~/.config/ghostty/themes/`.
+2. Add it to your Ghostty config:
 
    ```ini
    theme = pitaya-smoothie
