@@ -114,7 +114,8 @@ to get started.
 
 ## 🌍 Pitaya Smoothie in other places
 
-- VS Code theme [https://github.com/trallard/pitaya_smoothie](https://github.com/trallard/pitaya_smoothie)
+- **VS Code:** [pitaya_smoothie](https://github.com/trallard/pitaya_smoothie).
+- **Zed:** [pitaya-smoothie-zed](https://github.com/trallard/pitaya-smoothie-zed).
 
 ## 📄 License
 
