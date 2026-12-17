@@ -18,8 +18,9 @@ Built from the Pitaya Smoothie 3.0.0 palette.
 
 ### Added
 
-- Four variants for every terminal: Pitaya smoothie, Pitaya sorbet (soft dark),
-  Pitaya milkshake (light) and Pitaya neon (high contrast).
+- Five variants for every terminal: Pitaya smoothie, Pitaya sorbet (soft dark),
+  Pitaya milkshake (light), Pitaya neon (high contrast) and Pitaya neon spring
+  (high contrast with green accents).
 - Themes for Windows Terminal, Ghostty, Alacritty and Warp, alongside iTerm2.
 - A build script that generates every theme from the main theme's palette,
   and a pinned copy of that palette in `palette/`.
