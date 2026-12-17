@@ -1,8 +1,9 @@
 """Build the Pitaya Smoothie terminal themes from the main theme's palette.
 
-Usage: python scripts/build_terminal_themes.py path/to/pitaya_smoothie/palette.generated.json [output-dir]
+Usage: python scripts/build_terminal_themes.py [palette.generated.json] [output-dir]
 
-The output directory defaults to the root of this repository.
+The palette defaults to the copy pinned in palette/palette.generated.json and
+the output directory defaults to the root of this repository.
 
 palette.generated.json is written by build.mjs in
 https://github.com/trallard/pitaya_smoothie. This script writes iTerm2
@@ -130,9 +131,14 @@ def warp(name, a, v):
     return "\n".join(out) + "\n"
 
 
+ROOT = Path(__file__).resolve().parent.parent
+PINNED_PALETTE = ROOT / "palette" / "palette.generated.json"
+
+
 def main():
-    tokens = json.loads(Path(sys.argv[1]).read_text())
-    out = Path(sys.argv[2]) if len(sys.argv) > 2 else Path(__file__).resolve().parent.parent
+    palette = Path(sys.argv[1]) if len(sys.argv) > 1 else PINNED_PALETTE
+    tokens = json.loads(palette.read_text())
+    out = Path(sys.argv[2]) if len(sys.argv) > 2 else ROOT
     for v in tokens["variants"].values():
         # "Pitaya sorbet (Soft dark)" is shown in pickers; files use the slug
         # of the short name: "pitaya-sorbet".

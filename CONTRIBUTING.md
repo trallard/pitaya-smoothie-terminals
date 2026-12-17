@@ -125,13 +125,16 @@ To change a colour:
 1. Change it in `src/palette.json` in the [main repository][main_repo] and run its build,
    which writes `palette.generated.json`.
    Open the pull request for the colour change there, so that every Pitaya Smoothie theme stays in sync.
-2. Rebuild the terminal themes with Python 3 (the script only uses the standard library):
+2. Copy that `palette.generated.json` to `palette/` in this repository, then
+   rebuild the terminal themes with Python 3 (the script only uses the standard library):
 
    ```bash
-   python scripts/build_terminal_themes.py path/to/pitaya_smoothie/palette.generated.json
+   python scripts/build_terminal_themes.py
    ```
 
-3. Commit the theme files together with the script, if you changed it.
+3. Commit the theme files together with the pinned palette, and the script if you changed it.
+   CI fails if the committed themes don't match the pinned palette.
+4. Add your change under `Unreleased` in [`CHANGELOG.md`](./CHANGELOG.md).
 
 To change where a colour goes in one terminal, for example the Warp accent,
 edit the function for that terminal in `scripts/build_terminal_themes.py` and rebuild.

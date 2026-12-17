@@ -39,12 +39,23 @@ Every colour, with its hex, RGB and OKLCH values, is listed in the [colour refer
 
 ## 📦 Installation
 
-Download the file for your terminal from the folder with its name, then follow the steps below.
+Install the themes from the [latest release](https://github.com/trallard/pitaya-smoothie-terminals/releases/latest), not from `main`,
+which can change between releases.
+Each release has a zip for every terminal, a zip with all of them, and every theme file on its own.
 The examples use Pitaya smoothie: swap in the name of the theme you want.
+
+The newest version of any theme file is always at
+`https://github.com/trallard/pitaya-smoothie-terminals/releases/latest/download/<file name>`, for example:
+
+```sh
+curl -LO https://github.com/trallard/pitaya-smoothie-terminals/releases/latest/download/pitaya-smoothie.itermcolors
+```
+
+To pin a version, replace `latest/download` with `download/v2.0.0`.
 
 ### iTerm2
 
-1. Download a theme from [`iterm2/`](./iterm2), for example [`pitaya-smoothie.itermcolors`](https://raw.githubusercontent.com/trallard/pitaya-smoothie-terminals/main/iterm2/pitaya-smoothie.itermcolors).
+1. Download a theme from the latest release, for example [`pitaya-smoothie.itermcolors`](https://github.com/trallard/pitaya-smoothie-terminals/releases/latest/download/pitaya-smoothie.itermcolors).
 2. Press <kbd>Cmd</kbd> + <kbd>,</kbd> to open the settings.
 3. Go to **Profiles** → [your profile] → **Colors**.
 4. Choose **Import…** from the **Color Presets…** drop-down and pick the file.
@@ -52,8 +63,15 @@ The examples use Pitaya smoothie: swap in the name of the theme you want.
 
 ### Ghostty
 
-1. Download a theme from [`ghostty/`](./ghostty) to the `themes/` folder
-   of your Ghostty configuration directory, usually `~/.config/ghostty/themes/`.
+1. Download a theme from the latest release to the `themes/` folder
+   of your Ghostty configuration directory, usually `~/.config/ghostty/themes/`:
+
+   ```sh
+   mkdir -p ~/.config/ghostty/themes
+   curl -L -o ~/.config/ghostty/themes/pitaya-smoothie \
+     https://github.com/trallard/pitaya-smoothie-terminals/releases/latest/download/pitaya-smoothie
+   ```
+
 2. Add it to your Ghostty config:
 
    ```ini
@@ -62,7 +80,8 @@ The examples use Pitaya smoothie: swap in the name of the theme you want.
 
 ### Warp
 
-1. Copy a theme from [`warp/`](./warp) to your Warp themes folder:
+1. Download a `.yaml` theme from the latest release, or the
+   `pitaya-smoothie-warp` zip, to your Warp themes folder:
    - macOS: `~/.warp/themes/`
    - Linux: `${XDG_DATA_HOME:-$HOME/.local/share}/warp-terminal/themes/`
    - Windows: `%APPDATA%\warp\Warp\data\themes\`
@@ -73,7 +92,7 @@ The examples use Pitaya smoothie: swap in the name of the theme you want.
 ### Windows Terminal
 
 1. Open the settings with <kbd>Ctrl</kbd> + <kbd>,</kbd> and click **Open JSON file**.
-2. Paste the contents of a theme from [`windows-terminal/`](./windows-terminal)
+2. Paste the contents of a `.json` theme from the latest release
    into the `schemes` list.
 3. Set the colour scheme in your profile, either in the settings or in the JSON:
 
@@ -83,8 +102,8 @@ The examples use Pitaya smoothie: swap in the name of the theme you want.
 
 ### Alacritty
 
-1. Copy a theme from [`alacritty/`](./alacritty) next to your `alacritty.toml`
-   configuration file.
+1. Download a `.toml` theme from the latest release to a `themes/` folder
+   next to your `alacritty.toml` configuration file.
    See [Alacritty's README](https://github.com/alacritty/alacritty#configuration)
    to see where your config file can be stored,
    it is usually stored at `~/.config/alacritty/alacritty.toml`
@@ -108,13 +127,32 @@ The examples use Pitaya smoothie: swap in the name of the theme you want.
 
 The themes are generated from the colours of the [VS Code themes](https://github.com/trallard/pitaya_smoothie),
 so do not edit them by hand.
-To update them, build `palette.generated.json` in the main repository and run this, with Python 3 and nothing else to install:
+They are built from a pinned copy of the main repository's palette in
+[`palette/palette.generated.json`](./palette/palette.generated.json).
+To update them, build `palette.generated.json` in the main repository, copy it to `palette/`,
+and run this, with Python 3 and nothing else to install:
 
 ```sh
-python scripts/build_terminal_themes.py path/to/pitaya_smoothie/palette.generated.json
+python scripts/build_terminal_themes.py
 ```
 
 This writes the themes for every terminal into their folders.
+CI fails if the committed themes don't match the pinned palette.
+
+## 🚀 Releasing
+
+Releases follow [Semantic Versioning](https://semver.org/), as described in the [changelog](./CHANGELOG.md).
+
+1. Add the changes to a new version section in [`CHANGELOG.md`](./CHANGELOG.md), with today's date.
+2. Merge to `main`, then tag the release and push the tag:
+
+   ```sh
+   git tag -a v2.0.0 -m "v2.0.0"
+   git push origin v2.0.0
+   ```
+
+The [release workflow](./.github/workflows/release.yml) checks the themes, packages them
+with `scripts/package_release.py`, and publishes the GitHub release with the notes from the changelog.
 
 ## 💜 Contributing
 

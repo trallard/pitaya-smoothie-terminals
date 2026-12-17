@@ -1,0 +1,29 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  themes:
+    name: Check the themes match the pinned palette
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+
+      - name: Rebuild the themes
+        run: python3 scripts/build_terminal_themes.py
+
+      - name: Fail if the committed themes are out of date
+        run: |
+          if ! git diff --exit-code; then
+            echo "::error::The themes don't match palette/palette.generated.json. Run python3 scripts/build_terminal_themes.py and commit the result."
+            exit 1
+          fi
+
+      - name: Check the release assets can be packaged
+        run: python3 scripts/package_release.py v0.0.0-ci
