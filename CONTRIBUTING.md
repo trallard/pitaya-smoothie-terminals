@@ -149,8 +149,8 @@ And if you've found typos in this (or any other) page, you could consider submit
 [link_fork]: https://help.github.com/articles/fork-a-repo/
 [link_branches]: https://help.github.com/articles/creating-and-deleting-branches-within-your-repository/
 [link_pullrequest]: https://help.github.com/articles/proposing-changes-to-a-project-with-pull-requests/
-[labels]: https://github.com/trallard/pitaya-smoothie-iterm/labels
-[repository]: https://github.com/trallard/pitaya-smoothie-iterm
+[labels]: https://github.com/trallard/pitaya-smoothie-terminals/labels
+[repository]: https://github.com/trallard/pitaya-smoothie-terminals
 [main_repo]: https://github.com/trallard/pitaya_smoothie
-[issues]: https://github.com/trallard/pitaya-smoothie-iterm/issues
-[link_repo]: https://github.com/trallard/pitaya-smoothie-iterm
+[issues]: https://github.com/trallard/pitaya-smoothie-terminals/issues
+[link_repo]: https://github.com/trallard/pitaya-smoothie-terminals

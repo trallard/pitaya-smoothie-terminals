@@ -8,16 +8,16 @@
 </div>
 <br>
 
-![License](https://img.shields.io/badge/License-BSD%203--Clause-gray.svg?colorA=2D2A56&colorB=7A76C2&style=flat.svg)
+![License](https://img.shields.io/badge/License-BSD%203--Clause-gray.svg?colorA=261C50&colorB=7364C2&style=flat.svg)
 [![Project Status: Active – The project has reached a stable, usable state and is being actively developed.](https://www.repostatus.org/badges/latest/active.svg)](https://www.repostatus.org/#active)
-[![GitHub release](https://img.shields.io/github/release/trallard/pitaya-smoothie-iterm.svg?colorA=2D2A56&colorB=7A76C2&style=flat.svg)](https://github.com/trallard/pitaya-smoothie-iterm/releases/)
+[![GitHub release](https://img.shields.io/github/release/trallard/pitaya-smoothie-terminals.svg?colorA=261C50&colorB=7364C2&style=flat.svg)](https://github.com/trallard/pitaya-smoothie-terminals/releases/)
 
 <table width='100%' align="center">
  <tr>
  <td align='left' width='100%' colspan='2'>
  <b>Pitaya Smoothie themes for your terminal</b>
 
-A family of themes with hand-picked & bold colours for iTerm2, Ghostty, Warp, Windows Terminal and Alacritty. The themes are heavily inspired by the <a href="https://www.pantone.com/color-intelligence/color-of-the-year/color-of-the-year-2018">Pantone colour of the year 2018</a> and the Outrun aesthetics.
+A family of themes with hand-picked & bold colours for iTerm2, Ghostty, Warp, Windows Terminal and Alacritty. The themes are heavily inspired by the <a href="https://www.pantone.com/articles/color-of-the-year/color-of-the-year-2018">Pantone colour of the year 2018</a> and the Outrun aesthetics.
  </td>
 </table>
 
@@ -43,7 +43,7 @@ The examples use Pitaya smoothie: swap in the name of the theme you want.
 
 ### iTerm2
 
-1. Download a theme from [`iterm2/`](./iterm2), for example [`pitaya-smoothie.itermcolors`](https://raw.githubusercontent.com/trallard/pitaya-smoothie-iterm/main/iterm2/pitaya-smoothie.itermcolors).
+1. Download a theme from [`iterm2/`](./iterm2), for example [`pitaya-smoothie.itermcolors`](https://raw.githubusercontent.com/trallard/pitaya-smoothie-terminals/main/iterm2/pitaya-smoothie.itermcolors).
 2. Press <kbd>Cmd</kbd> + <kbd>,</kbd> to open the settings.
 3. Go to **Profiles** → [your profile] → **Colors**.
 4. Choose **Import…** from the **Color Presets…** drop-down and pick the file.
@@ -51,11 +51,9 @@ The examples use Pitaya smoothie: swap in the name of the theme you want.
 
 ### Ghostty
 
-1. Download the file for your theme of choice from [`ghostty/`](./ghostty) to
-   the `themes/` subdirectory of your Ghostty configuration directory
-   (i.e. ~/.config/ghostty/themes/).
-2. Copy a theme from [`ghostty/`](./ghostty) to `~/.config/ghostty/themes/`.
-3. Add it to your Ghostty config:
+1. Download a theme from [`ghostty/`](./ghostty) to the `themes/` folder
+   of your Ghostty configuration directory, usually `~/.config/ghostty/themes/`.
+2. Add it to your Ghostty config:
 
    ```ini
    theme = pitaya-smoothie
@@ -105,6 +103,18 @@ The examples use Pitaya smoothie: swap in the name of the theme you want.
 
 </div>
 
+## 🛠️ Building the themes
+
+The themes are generated from the colours of the [VS Code themes](https://github.com/trallard/pitaya_smoothie),
+so do not edit them by hand.
+To update them, build `palette.generated.json` in the main repository and run this, with Python 3 and nothing else to install:
+
+```sh
+python scripts/build_terminal_themes.py path/to/pitaya_smoothie/palette.generated.json
+```
+
+This writes the themes for every terminal into their folders.
+
 ## 💜 Contributing
 
 🚧 This project is always a work in progress, and everyone is welcome and
@@ -116,7 +126,8 @@ to get started.
 
 ## 🌍 Pitaya Smoothie in other places
 
-- VS Code theme [https://github.com/trallard/pitaya_smoothie](https://github.com/trallard/pitaya_smoothie)
+- **VS Code:** [pitaya_smoothie](https://github.com/trallard/pitaya_smoothie).
+- **Zed:** [pitaya-smoothie-zed](https://github.com/trallard/pitaya-smoothie-zed).
 
 ## 📄 License
 
