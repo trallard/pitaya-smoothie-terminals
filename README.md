@@ -126,13 +126,27 @@ To pin a version, replace `latest/download` with `download/v2.0.0`.
 
 ## 📸 Screenshots
 
-These show the original 1.0.0 colours of Pitaya smoothie in iTerm2. The colours changed in 2.0.0.
+### Pitaya smoothie
 
-<div align="center">
-<img src="./assets/terminal.png" alt="iTerm2 with the dark purple Pitaya smoothie background, showing system information in pink, teal, yellow and purple" />
+![Pitaya smoothie: a terminal with a dark purple background and a pink cursor, showing git status, a directory listing and test results, then every ANSI colour as text and as a background](./assets/screenshots/pitaya-smoothie.png)
 
-<img src="./assets/terminal2.png" alt="Grid of every ANSI text colour on every ANSI background colour in Pitaya smoothie" />
-</div>
+### Pitaya sorbet
+
+![Pitaya sorbet: a terminal with a softer purple background and a pink cursor, showing git status, a directory listing and test results, then every ANSI colour as text and as a background](./assets/screenshots/pitaya-sorbet.png)
+
+### Pitaya milkshake
+
+![Pitaya milkshake: a terminal with a pale lilac background and a dark pink cursor, showing git status, a directory listing and test results, then every ANSI colour as text and as a background](./assets/screenshots/pitaya-milkshake.png)
+
+### Pitaya neon
+
+![Pitaya neon: a terminal with a near-black background and a pink cursor, showing git status, a directory listing and test results, then every ANSI colour as text and as a background](./assets/screenshots/pitaya-neon.png)
+
+### Pitaya neon spring
+
+![Pitaya neon spring: a terminal with a near-black background and a green cursor, showing git status, a directory listing and test results, then every ANSI colour as text and as a background](./assets/screenshots/pitaya-neon-spring.png)
+
+The screenshots are taken with [VHS](https://github.com/charmbracelet/vhs): see [how to update them](./CONTRIBUTING.md#update-the-screenshots).
 
 ## 💜 Contributing
 
