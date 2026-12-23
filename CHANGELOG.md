@@ -10,11 +10,9 @@ and the project uses [Semantic Versioning](https://semver.org/):
 
 Each release notes the Pitaya Smoothie palette version it was built from.
 
-## [Unreleased]
+## [2.0.0] - 2026-12-23
 
-## [2.0.0] - Unreleased
-
-Built from the Pitaya Smoothie 3.0.0 palette.
+Built from the redesigned Pitaya Smoothie 3.0.0 palette.
 
 ### Added
 
@@ -38,6 +36,5 @@ Built from the Pitaya Smoothie 3.0.0 palette.
 
 - First release: the Pitaya Smoothie iTerm2 theme.
 
-[Unreleased]: https://github.com/trallard/pitaya-smoothie-terminals/compare/v2.0.0...HEAD
 [2.0.0]: https://github.com/trallard/pitaya-smoothie-terminals/compare/1.0.0...v2.0.0
 [1.0.0]: https://github.com/trallard/pitaya-smoothie-terminals/releases/tag/1.0.0
