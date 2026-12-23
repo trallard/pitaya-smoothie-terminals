@@ -11,6 +11,7 @@
   - [Issue labels](#issue-labels)
 - [Make a change](#make-a-change)
   - [Change the colours](#change-the-colours)
+  - [Update the screenshots](#update-the-screenshots)
   - [Release a new version](#release-a-new-version)
 - [Thank you!](#thank-you)
 
@@ -134,6 +135,7 @@ To change a colour:
 
 3. Commit the theme files together with the pinned palette, and the script if you changed it.
    CI fails if the committed themes don't match the pinned palette.
+   Then [update the screenshots](#update-the-screenshots) so the README shows the new colours.
 4. Add your change to the section for the next version in [`CHANGELOG.md`](./CHANGELOG.md),
    or start that section if there isn't one yet.
 
@@ -142,6 +144,40 @@ edit the function for that terminal in `scripts/build_terminal_themes.py` and re
 To add a terminal, add a function that returns the file's contents and
 add its folder, extension and function to the list in `main()`.
 Then add installation steps to the [README](./README.md).
+
+### Update the screenshots
+
+The screenshots in the README are taken with [VHS](https://github.com/charmbracelet/vhs),
+which runs a terminal in the background and saves what it shows as an image.
+Update them when the colours change, or when you change what they show.
+
+1. [Install VHS](https://github.com/charmbracelet/vhs#installation), for example with `brew install vhs`.
+2. Take a screenshot of every theme:
+
+   ```bash
+   python scripts/take_screenshots.py
+   ```
+
+   To take only some, pass their file names, for example
+   `python scripts/take_screenshots.py pitaya-neon pitaya-neon-spring`.
+
+3. Check the images in `assets/screenshots/` and commit them.
+
+How it works:
+
+- `scripts/screenshots/demo.sh` prints the sample in the screenshots: fake `git status`,
+  `ls` and `pytest` output, then every ANSI colour as text and as a background.
+  The output is fixed text, so it looks the same on every machine.
+  Edit this script to change what the screenshots show.
+- `scripts/take_screenshots.py` reads the colours of each theme from the pinned palette
+  and writes a VHS tape for it in a temporary folder.
+  The tape sets the terminal size, font size and theme, runs `demo.sh`
+  and saves the screenshot to `assets/screenshots/<file name>.png`.
+  Edit the `TAPE` template in this script to change the size or the font.
+
+Running the script again with the same palette gives the same images,
+so `git diff` only shows a change when the colours or the sample changed.
+This was checked on macOS with VHS 2.0.1: other systems or versions of VHS may render text slightly differently.
 
 ### Release a new version
 

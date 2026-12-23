@@ -135,15 +135,19 @@ ROOT = Path(__file__).resolve().parent.parent
 PINNED_PALETTE = ROOT / "palette" / "palette.generated.json"
 
 
+def file_name(label):
+    # "Pitaya sorbet (Soft dark)" is shown in pickers; files use the slug
+    # of the short name: "pitaya-sorbet".
+    return label.split(" (")[0].lower().replace(" ", "-")
+
+
 def main():
     palette = Path(sys.argv[1]) if len(sys.argv) > 1 else PINNED_PALETTE
     tokens = json.loads(palette.read_text())
     out = Path(sys.argv[2]) if len(sys.argv) > 2 else ROOT
     for v in tokens["variants"].values():
-        # "Pitaya sorbet (Soft dark)" is shown in pickers; files use the slug
-        # of the short name: "pitaya-sorbet".
         name = v["label"]
-        slug = name.split(" (")[0].lower().replace(" ", "-")
+        slug = file_name(name)
         a = v["ansi"]
         for folder, ext, fn, mode in (
             ("iterm2", ".itermcolors", iterm, "wb"),
