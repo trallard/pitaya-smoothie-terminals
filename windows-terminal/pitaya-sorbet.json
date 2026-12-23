@@ -1,0 +1,23 @@
+{
+  "name": "Pitaya sorbet (Soft dark)",
+  "background": "#201744",
+  "foreground": "#EBEBF3",
+  "cursorColor": "#F488C1",
+  "selectionBackground": "#423183",
+  "black": "#423183",
+  "brightBlack": "#8C8BB7",
+  "red": "#FA798E",
+  "brightRed": "#FF9EAB",
+  "green": "#80E190",
+  "brightGreen": "#97F8A6",
+  "yellow": "#FAA64E",
+  "brightYellow": "#FFC58E",
+  "blue": "#94AFF8",
+  "brightBlue": "#B1C7FE",
+  "purple": "#BD96FD",
+  "brightPurple": "#CFB4FF",
+  "cyan": "#5EC9CB",
+  "brightCyan": "#76E0E2",
+  "white": "#CAC6F6",
+  "brightWhite": "#EBEBF3"
+}

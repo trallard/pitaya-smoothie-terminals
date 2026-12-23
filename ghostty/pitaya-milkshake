@@ -1,0 +1,23 @@
+# Pitaya milkshake (Light)
+palette = 0=#BEB9F0
+palette = 1=#B51346
+palette = 2=#016325
+palette = 3=#854D01
+palette = 4=#41569D
+palette = 5=#6A3AA7
+palette = 6=#006364
+palette = 7=#352769
+palette = 8=#6E5EBD
+palette = 9=#9B0239
+palette = 10=#02501D
+palette = 11=#6E3F02
+palette = 12=#32458A
+palette = 13=#592794
+palette = 14=#015152
+palette = 15=#4D3C90
+background = #F0EFFC
+foreground = #181036
+cursor-color = #962B6A
+cursor-text = #F0EFFC
+selection-background = #CECBF5
+selection-foreground = #181036

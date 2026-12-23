@@ -1,0 +1,25 @@
+name: Pitaya sorbet (Soft dark)
+accent: '#5EC9CB'
+cursor: '#F488C1'
+background: '#201744'
+foreground: '#EBEBF3'
+details: darker
+terminal_colors:
+  normal:
+    black: '#423183'
+    red: '#FA798E'
+    green: '#80E190'
+    yellow: '#FAA64E'
+    blue: '#94AFF8'
+    magenta: '#BD96FD'
+    cyan: '#5EC9CB'
+    white: '#CAC6F6'
+  bright:
+    black: '#8C8BB7'
+    red: '#FF9EAB'
+    green: '#97F8A6'
+    yellow: '#FFC58E'
+    blue: '#B1C7FE'
+    magenta: '#CFB4FF'
+    cyan: '#76E0E2'
+    white: '#EBEBF3'

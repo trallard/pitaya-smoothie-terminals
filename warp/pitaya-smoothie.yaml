@@ -1,0 +1,25 @@
+name: Pitaya smoothie
+accent: '#21C4C7'
+cursor: '#F770BB'
+background: '#181036'
+foreground: '#F6F6FD'
+details: darker
+terminal_colors:
+  normal:
+    black: '#392B70'
+    red: '#FD617F'
+    green: '#60DC7A'
+    yellow: '#FB9607'
+    blue: '#83A3FE'
+    magenta: '#B585FE'
+    cyan: '#21C4C7'
+    white: '#CFCCF6'
+  bright:
+    black: '#8786AC'
+    red: '#FE8E9D'
+    green: '#79F490'
+    yellow: '#FEB772'
+    blue: '#A2BCFE'
+    magenta: '#C6A5FF'
+    cyan: '#47DBDE'
+    white: '#F6F6FD'

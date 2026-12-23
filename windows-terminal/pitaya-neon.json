@@ -1,0 +1,23 @@
+{
+  "name": "Pitaya neon (High contrast)",
+  "background": "#050214",
+  "foreground": "#FFFFFF",
+  "cursorColor": "#F770BB",
+  "selectionBackground": "#2A1F5C",
+  "black": "#2A1F5C",
+  "brightBlack": "#9594BA",
+  "red": "#FE6D86",
+  "brightRed": "#FE98A5",
+  "green": "#60DC7A",
+  "brightGreen": "#79F490",
+  "yellow": "#FB9607",
+  "brightYellow": "#FEB772",
+  "blue": "#83A3FE",
+  "brightBlue": "#A2BCFE",
+  "purple": "#B585FE",
+  "brightPurple": "#C6A5FF",
+  "cyan": "#21C4C7",
+  "brightCyan": "#47DBDE",
+  "white": "#E9E8FB",
+  "brightWhite": "#FFFFFF"
+}

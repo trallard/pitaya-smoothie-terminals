@@ -1,0 +1,23 @@
+# Pitaya neon spring (High contrast)
+palette = 0=#2A1F5C
+palette = 1=#FE6D86
+palette = 2=#60DC7A
+palette = 3=#FB9607
+palette = 4=#83A3FE
+palette = 5=#B585FE
+palette = 6=#21C4C7
+palette = 7=#E9E8FB
+palette = 8=#9594BA
+palette = 9=#FE98A5
+palette = 10=#79F490
+palette = 11=#FEB772
+palette = 12=#A2BCFE
+palette = 13=#C6A5FF
+palette = 14=#47DBDE
+palette = 15=#FFFFFF
+background = #050214
+foreground = #FFFFFF
+cursor-color = #60DC7A
+cursor-text = #050214
+selection-background = #2A1F5C
+selection-foreground = #FFFFFF

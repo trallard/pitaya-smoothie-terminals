@@ -1,0 +1,23 @@
+# Pitaya sorbet (Soft dark)
+palette = 0=#423183
+palette = 1=#FA798E
+palette = 2=#80E190
+palette = 3=#FAA64E
+palette = 4=#94AFF8
+palette = 5=#BD96FD
+palette = 6=#5EC9CB
+palette = 7=#CAC6F6
+palette = 8=#8C8BB7
+palette = 9=#FF9EAB
+palette = 10=#97F8A6
+palette = 11=#FFC58E
+palette = 12=#B1C7FE
+palette = 13=#CFB4FF
+palette = 14=#76E0E2
+palette = 15=#EBEBF3
+background = #201744
+foreground = #EBEBF3
+cursor-color = #F488C1
+cursor-text = #201744
+selection-background = #423183
+selection-foreground = #EBEBF3

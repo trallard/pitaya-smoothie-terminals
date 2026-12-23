@@ -1,0 +1,23 @@
+{
+  "name": "Pitaya milkshake (Light)",
+  "background": "#F0EFFC",
+  "foreground": "#181036",
+  "cursorColor": "#962B6A",
+  "selectionBackground": "#CECBF5",
+  "black": "#BEB9F0",
+  "brightBlack": "#6E5EBD",
+  "red": "#B51346",
+  "brightRed": "#9B0239",
+  "green": "#016325",
+  "brightGreen": "#02501D",
+  "yellow": "#854D01",
+  "brightYellow": "#6E3F02",
+  "blue": "#41569D",
+  "brightBlue": "#32458A",
+  "purple": "#6A3AA7",
+  "brightPurple": "#592794",
+  "cyan": "#006364",
+  "brightCyan": "#015152",
+  "white": "#352769",
+  "brightWhite": "#4D3C90"
+}
