@@ -11,8 +11,10 @@ cache-mode: none
 
 jobs:
   release:
-    name: Publish the release
+    environment:
+      name: release
     runs-on: ubuntu-latest
+    name: Publish the release
     steps:
       - name: Checkout repo 🛎
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
