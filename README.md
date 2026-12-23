@@ -1,57 +1,56 @@
 <div align="center">
- <img alt="Logo" src="https://github.com/trallard/pitaya_smoothie/blob/main/images/logos/logo_squared.png?raw=true" width="250" />
+ <img alt="Pitaya Smoothie" src="https://github.com/trallard/pitaya_smoothie/blob/main/images/logos/wording.png?raw=true" width="400" />
 </div>
-<br>
 
-<div align="center">
- <img alt="Logo" src="https://github.com/trallard/pitaya_smoothie/blob/main/images/logos/wording.png?raw=true" width="400" />
-</div>
-<br>
+# Pitaya Smoothie for terminals
 
-![License](https://img.shields.io/badge/License-BSD%203--Clause-gray.svg?colorA=261C50&colorB=7364C2&style=flat.svg)
-[![Project Status: Active – The project has reached a stable, usable state and is being actively developed.](https://www.repostatus.org/badges/latest/active.svg)](https://www.repostatus.org/#active)
-[![GitHub release](https://img.shields.io/github/release/trallard/pitaya-smoothie-terminals.svg?colorA=261C50&colorB=7364C2&style=flat.svg)](https://github.com/trallard/pitaya-smoothie-terminals/releases/)
+Five bold, purple-based colour themes for iTerm2, Ghostty, Warp, Windows Terminal and Alacritty.
+They use the same colours as the [Pitaya Smoothie VS Code themes](https://github.com/trallard/pitaya_smoothie),
+so your editor and terminal match, with enough contrast to stay easy to read.
 
-<table width='100%' align="center">
- <tr>
- <td align='left' width='100%' colspan='2'>
- <b>Pitaya Smoothie themes for your terminal</b>
+- **Five themes.** Dark, soft dark, light and two high contrast options.
+- **Five terminals.** Every theme is available for every terminal.
+- **Readable.** Text colours meet the WCAG AA contrast ratio (4.5:1) on the theme's background, and AAA (7:1) in the high contrast themes.[^contrast]
+- **One small file.** Each theme is a single file under 10 KB, with nothing else to install.
 
-A family of themes with hand-picked & bold colours for iTerm2, Ghostty, Warp, Windows Terminal and Alacritty. The themes are heavily inspired by the <a href="https://www.pantone.com/articles/color-of-the-year/color-of-the-year-2018">Pantone colour of the year 2018</a> and the Outrun aesthetics.
- </td>
-</table>
+For example, in Ghostty:
 
-:sparkles: If you want to install the VS Code theme [visit the VS Code marketplace](https://marketplace.visualstudio.com/items?itemName=trallard.pitaya-smoothie&WT.mc_id=academic-0000-taallard) :sparkles:
+```sh
+mkdir -p ~/.config/ghostty/themes
+curl -fL -o ~/.config/ghostty/themes/pitaya-smoothie \
+  https://github.com/trallard/pitaya-smoothie-terminals/releases/latest/download/pitaya-smoothie
+# Then add this line to your Ghostty config:
+#   theme = pitaya-smoothie
+```
+
+**Install it in:** [iTerm2](#iterm2) · [Ghostty](#ghostty) · [Warp](#warp) · [Windows Terminal](#windows-terminal) · [Alacritty](#alacritty)
+
+**More:** [Themes](#-themes) · [Screenshots](#-screenshots) · [Contributing](#-contributing) · [Other apps](#-pitaya-smoothie-in-other-places)
+
+[^contrast]: Measured from the pinned palette for the foreground and the ANSI colours, except ANSI black, which is a background shade in these themes.
+
+---
 
 ## 🍧 Themes
 
-There are five themes, with the same colours as the [VS Code themes](https://github.com/trallard/pitaya_smoothie).
+| Theme                  | Style         | Best for                                              | File name            |
+| ---------------------- | ------------- | ----------------------------------------------------- | -------------------- |
+| **Pitaya smoothie**    | Dark          | The original, with vibrant colours                    | `pitaya-smoothie`    |
+| **Pitaya sorbet**      | Soft dark     | A lighter background and softer colours               | `pitaya-sorbet`      |
+| **Pitaya milkshake**   | Light         | Bright rooms, or if you prefer light themes           | `pitaya-milkshake`   |
+| **Pitaya neon**        | High contrast | Maximum contrast                                      | `pitaya-neon`        |
+| **Pitaya neon spring** | High contrast | Maximum contrast, with a green cursor instead of pink | `pitaya-neon-spring` |
 
-| Theme                           | Best for                                    | File name          |
-| ------------------------------- | ------------------------------------------- | ------------------ |
-| **Pitaya smoothie**             | The original: dark with vibrant colours     | `pitaya-smoothie`  |
-| **Pitaya sorbet** (Soft dark)   | A lighter background and softer colours     | `pitaya-sorbet`    |
-| **Pitaya milkshake** (Light)    | Bright rooms, or if you prefer light themes | `pitaya-milkshake` |
-| **Pitaya neon** (High contrast) | Maximum contrast                            | `pitaya-neon`      |
-| **Pitaya neon spring** (High contrast) | Maximum contrast, with a green cursor instead of pink | `pitaya-neon-spring` |
-
-Every colour, with its hex, RGB and OKLCH values, is listed in the [colour reference](https://github.com/trallard/pitaya_smoothie/blob/main/docs/COLOURS.md).
+The [colour reference](https://github.com/trallard/pitaya_smoothie/blob/main/docs/COLOURS.md) lists every colour with its hex, RGB and OKLCH values.
+The themes are inspired by [Ultra Violet, the Pantone colour of the year 2018](https://www.pantone.com/articles/color-of-the-year/color-of-the-year-2018), and the Outrun aesthetic.
 
 ## 📦 Installation
 
-Install the themes from the [latest release](https://github.com/trallard/pitaya-smoothie-terminals/releases/latest), not from `main`,
-which can change between releases.
-Each release has a zip for every terminal, a zip with all of them, and every theme file on its own.
-The examples use Pitaya smoothie: swap in the name of the theme you want.
+The steps below use Pitaya smoothie. For another theme, swap in its file name from the [table above](#-themes).
 
-The newest version of any theme file is always at
-`https://github.com/trallard/pitaya-smoothie-terminals/releases/latest/download/<file name>`, for example:
-
-```sh
-curl -LO https://github.com/trallard/pitaya-smoothie-terminals/releases/latest/download/pitaya-smoothie.itermcolors
-```
-
-To pin a version, replace `latest/download` with `download/v2.0.0`.
+Download the themes from the [latest release](https://github.com/trallard/pitaya-smoothie-terminals/releases/latest),
+**not from `main`**, which can change between releases.
+Each release has every theme file on its own, a zip for each terminal and a zip with everything.
 
 ### iTerm2
 
@@ -68,11 +67,11 @@ To pin a version, replace `latest/download` with `download/v2.0.0`.
 
    ```sh
    mkdir -p ~/.config/ghostty/themes
-   curl -L -o ~/.config/ghostty/themes/pitaya-smoothie \
+   curl -fL -o ~/.config/ghostty/themes/pitaya-smoothie \
      https://github.com/trallard/pitaya-smoothie-terminals/releases/latest/download/pitaya-smoothie
    ```
 
-2. Add it to your Ghostty config:
+2. Add it to your Ghostty config, then reload the config or restart Ghostty:
 
    ```ini
    theme = pitaya-smoothie
@@ -80,8 +79,7 @@ To pin a version, replace `latest/download` with `download/v2.0.0`.
 
 ### Warp
 
-1. Download a `.yaml` theme from the latest release, or the
-   `pitaya-smoothie-warp` zip, to your Warp themes folder:
+1. Download a `.yaml` theme from the latest release to your Warp themes folder:
    - macOS: `~/.warp/themes/`
    - Linux: `${XDG_DATA_HOME:-$HOME/.local/share}/warp-terminal/themes/`
    - Windows: `%APPDATA%\warp\Warp\data\themes\`
@@ -100,13 +98,15 @@ To pin a version, replace `latest/download` with `download/v2.0.0`.
    "colorScheme": "Pitaya smoothie"
    ```
 
+   Use the `name` from the theme file, which for some themes is longer than the
+   file name, for example `Pitaya sorbet (Soft dark)`.
+
 ### Alacritty
 
 1. Download a `.toml` theme from the latest release to a `themes/` folder
    next to your `alacritty.toml` configuration file.
-   See [Alacritty's README](https://github.com/alacritty/alacritty#configuration)
-   to see where your config file can be stored,
-   it is usually stored at `~/.config/alacritty/alacritty.toml`
+   The config file is usually `~/.config/alacritty/alacritty.toml`:
+   [Alacritty's README](https://github.com/alacritty/alacritty#configuration) lists the other locations.
 2. Import the theme in your `alacritty.toml` configuration file:
 
    ```toml
@@ -114,64 +114,41 @@ To pin a version, replace `latest/download` with `download/v2.0.0`.
    import = ["~/.config/alacritty/themes/pitaya-smoothie.toml"]
    ```
 
-## 📸 Snapshots
+### Direct links and pinned versions
 
-<div align="center">
-<img src="./assets/terminal.png" alt='terminal snapshot'/>
+The newest version of any theme file is always at:
 
-<img src="./assets/terminal2.png" alt='terminal colour scheme'/>
-
-</div>
-
-## 🛠️ Building the themes
-
-The themes are generated from the colours of the [VS Code themes](https://github.com/trallard/pitaya_smoothie),
-so do not edit them by hand.
-They are built from a pinned copy of the main repository's palette in
-[`palette/palette.generated.json`](./palette/palette.generated.json).
-To update them, build `palette.generated.json` in the main repository, copy it to `palette/`,
-and run this, with Python 3 and nothing else to install:
-
-```sh
-python scripts/build_terminal_themes.py
+```text
+https://github.com/trallard/pitaya-smoothie-terminals/releases/latest/download/<file name>
 ```
 
-This writes the themes for every terminal into their folders.
-CI fails if the committed themes don't match the pinned palette.
+To pin a version, replace `latest/download` with `download/v2.0.0`.
 
-## 🚀 Releasing
+## 📸 Screenshots
 
-Releases follow [Semantic Versioning](https://semver.org/), as described in the [changelog](./CHANGELOG.md).
+These show the original 1.0.0 colours of Pitaya smoothie in iTerm2. The colours changed in 2.0.0.
 
-1. Add the changes to a new version section in [`CHANGELOG.md`](./CHANGELOG.md), with today's date.
-2. Merge to `main`, then tag the release and push the tag:
+<div align="center">
+<img src="./assets/terminal.png" alt="iTerm2 with the dark purple Pitaya smoothie background, showing system information in pink, teal, yellow and purple" />
 
-   ```sh
-   git tag -a v2.0.0 -m "v2.0.0"
-   git push origin v2.0.0
-   ```
-
-The [release workflow](./.github/workflows/release.yml) checks the themes, packages them
-with `scripts/package_release.py`, and publishes the GitHub release with the notes from the changelog.
+<img src="./assets/terminal2.png" alt="Grid of every ANSI text colour on every ANSI background colour in Pitaya smoothie" />
+</div>
 
 ## 💜 Contributing
 
-🚧 This project is always a work in progress, and everyone is welcome and
-encouraged to collaborate in it. 🚧
+Everyone is welcome and encouraged to collaborate.
+The [contributing guidelines](./CONTRIBUTING.md) explain how to get started, and everyone should follow the [code of conduct](./CODE_OF_CONDUCT.md).
 
-Everyone should follow our [code of conduct](./CODE_OF_CONDUCT.md) and to check
-out our [contributing guidelines](CONTRIBUTING.md) for more information on how
-to get started.
+**Don't edit the theme files by hand:** they are generated from the main Pitaya Smoothie palette.
+See [how to change the colours](./CONTRIBUTING.md#change-the-colours) and [how to release](./CONTRIBUTING.md#release-a-new-version).
 
 ## 🌍 Pitaya Smoothie in other places
 
-- **VS Code:** [pitaya_smoothie](https://github.com/trallard/pitaya_smoothie).
+- **VS Code:** [Marketplace](https://marketplace.visualstudio.com/items?itemName=trallard.pitaya-smoothie&WT.mc_id=academic-0000-taallard) or [source](https://github.com/trallard/pitaya_smoothie).
 - **Zed:** [pitaya-smoothie-zed](https://github.com/trallard/pitaya-smoothie-zed).
 
-## 📄 License
+## 📄 Licence
 
-**Licensed** as BSD-3 ⓒ [Tania Allard](https://bitsandchips.me/).
+[BSD 3-Clause](./LICENSE) ⓒ [Tania Allard](https://bitsandchips.me/).
 
-## 🙏 Attributions
-
-- The logo font is Attractype Reborn from [Garisman Studio](https://befonts.com/designer/garisman-studio).
+The logo font is Attractype Reborn from [Garisman Studio](https://befonts.com/designer/garisman-studio).

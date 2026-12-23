@@ -11,6 +11,7 @@
   - [Issue labels](#issue-labels)
 - [Make a change](#make-a-change)
   - [Change the colours](#change-the-colours)
+  - [Release a new version](#release-a-new-version)
 - [Thank you!](#thank-you)
 
 Welcome to this project and thanks for thinking about contributing to it 🙏🏼.
@@ -80,7 +81,6 @@ Please try to make sure that your enhancement is distinct from any others that h
 
 <br>
 
-
 * ![Documentation 📖](https://img.shields.io/badge/-documentation%20📖-ffb5b5.svg) These issues are asking for enhancements or improvement to the documentation.
 
 <br>
@@ -142,6 +142,21 @@ edit the function for that terminal in `scripts/build_terminal_themes.py` and re
 To add a terminal, add a function that returns the file's contents and
 add its folder, extension and function to the list in `main()`.
 Then add installation steps to the [README](./README.md).
+
+### Release a new version
+
+Releases follow [Semantic Versioning](https://semver.org/), as described in the [changelog](./CHANGELOG.md).
+
+1. Check that the new version's section in [`CHANGELOG.md`](./CHANGELOG.md) is complete, and add today's date to its heading.
+2. Merge to `main`, then tag the release and push the tag:
+
+   ```sh
+   git tag -a v2.0.0 -m "v2.0.0"
+   git push origin v2.0.0
+   ```
+
+The [release workflow](./.github/workflows/release.yml) checks the themes, packages them
+with `scripts/package_release.py`, and publishes the GitHub release with the notes from the changelog.
 
 ## Thank you!
 
