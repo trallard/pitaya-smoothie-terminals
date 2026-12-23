@@ -134,7 +134,8 @@ To change a colour:
 
 3. Commit the theme files together with the pinned palette, and the script if you changed it.
    CI fails if the committed themes don't match the pinned palette.
-4. Add your change under `Unreleased` in [`CHANGELOG.md`](./CHANGELOG.md).
+4. Add your change to the section for the next version in [`CHANGELOG.md`](./CHANGELOG.md),
+   or start that section if there isn't one yet.
 
 To change where a colour goes in one terminal, for example the Warp accent,
 edit the function for that terminal in `scripts/build_terminal_themes.py` and rebuild.
